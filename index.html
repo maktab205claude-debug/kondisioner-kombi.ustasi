@@ -24,7 +24,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   
   <style>
-    /* Hero hissəsi üçün əlavə düzəlişlər */
     .hero-badge {
       display: inline-block;
       background: rgba(255,255,255,0.15);
@@ -62,20 +61,27 @@
 </head>
 <body>
 
-<!-- NAVBAR -->
 <div id="navbar-container"></div>
 <script>
+  // E01 səhifəsində olduğu kimi navbar yükləmə
   fetch('navbar.html')
     .then(response => response.text())
-    .then(data => document.getElementById('navbar-container').innerHTML = data)
+    .then(data => {
+      document.getElementById('navbar-container').innerHTML = data;
+      // Navbar daxilindəki script-ləri işə sal
+      const scripts = document.querySelectorAll('#navbar-container script');
+      scripts.forEach(oldScript => {
+        const newScript = document.createElement('script');
+        newScript.textContent = oldScript.textContent;
+        document.body.appendChild(newScript);
+      });
+    })
     .catch(error => console.error('Navbar yüklənmədi:', error));
 </script>
 
-<!-- URGENCY BANNER -->
 <div class="urgency-banner"><i class="fas fa-clock"></i> Təcili yardım! Zəng edin, 1-2 saat ərzində çatırıq. <strong>+994 50 383 51 77</strong></div>
 
 <main>
-  <!-- HERO SECTION - TAMAMİLƏ DÜZƏLDİLDİ -->
   <section id="home" class="hero">
     <div class="container">
       <div class="hero-content">
@@ -93,18 +99,9 @@
         </div>
         
         <div class="hero-stats">
-          <div class="stat">
-            <h3>10+</h3>
-            <p>İl təcrübə</p>
-          </div>
-          <div class="stat">
-            <h3>500+</h3>
-            <p>Məmnun müştəri</p>
-          </div>
-          <div class="stat">
-            <h3>24/7</h3>
-            <p>Dəstək</p>
-          </div>
+          <div class="stat"><h3>10+</h3><p>İl təcrübə</p></div>
+          <div class="stat"><h3>500+</h3><p>Məmnun müştəri</p></div>
+          <div class="stat"><h3>24/7</h3><p>Dəstək</p></div>
         </div>
         
         <div class="hero-buttons">
@@ -120,7 +117,6 @@
     </div>
   </section>
 
-  <!-- TRUST BADGES -->
   <div class="container">
     <div class="trust-badges">
       <div class="trust-badge"><i class="fas fa-certificate"></i> Sertifikatlı Usta</div>
@@ -131,7 +127,6 @@
     </div>
   </div>
 
-  <!-- SERVICES SECTION -->
   <section id="services">
     <div class="container">
       <h2 class="section-title">Bakıda Peşəkar Kombi & Kondisioner Xidmətləri</h2>
@@ -184,7 +179,6 @@
     </div>
   </section>
 
-  <!-- TESTIMONIALS -->
   <section style="background:#f8fafc;">
     <div class="container">
       <div class="testimonials-grid">
@@ -207,7 +201,6 @@
     </div>
   </section>
 
-  <!-- LOCAL SEO RAYONLAR -->
   <section>
     <div class="container">
       <div class="local-seo-grid">
@@ -219,7 +212,6 @@
     </div>
   </section>
 
-  <!-- ABOUT SECTION -->
   <section id="about">
     <div class="container">
       <div class="about-grid">
@@ -246,47 +238,33 @@
     </div>
   </section>
 
-  <!-- PRICES -->
   <section id="prices" style="background:#f8fafc;">
     <div class="container">
-      <div class="prices-grid">
+      <div class="prices-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:25px;">
         <div class="price-card">
-          <div class="price-header">
-            <img src="images/kombi-temiri-baki.webp">
-            <div><h3 style="color:white;">Kombi Xidmətləri</h3></div>
-          </div>
+          <div class="price-header"><h3>Kombi Xidmətləri</h3></div>
           <div class="price-list">
             <div class="price-row"><span>Kombi təmiri</span><span class="price-amount">40-80 AZN</span></div>
             <div class="price-row"><span>Kombi yuyulması</span><span class="price-amount">50 AZN</span></div>
             <div class="price-row"><span>Kombi servisi</span><span class="price-amount">35 AZN</span></div>
             <div class="price-row"><span>Kombi quraşdırma</span><span class="price-amount">100 AZN+</span></div>
           </div>
-          <div class="price-footer">
-            <a href="tel:+994503835177" class="btn-sm btn-primary">Zəng et</a>
-            <a href="https://wa.me/994503835177" class="btn-sm btn-outline">WhatsApp</a>
-          </div>
+          <div class="price-footer"><a href="tel:+994503835177" class="btn-sm btn-primary">Zəng et</a></div>
         </div>
         <div class="price-card">
-          <div class="price-header orange">
-            <img src="images/kondisioner-temiri-baki.webp">
-            <div><h3 style="color:white;">Kondisioner Xidmətləri</h3></div>
-          </div>
+          <div class="price-header orange"><h3>Kondisioner Xidmətləri</h3></div>
           <div class="price-list">
             <div class="price-row"><span>Kondisioner təmiri</span><span class="price-amount">35-70 AZN</span></div>
             <div class="price-row"><span>Kondisioner yuyulması</span><span class="price-amount">40 AZN</span></div>
             <div class="price-row"><span>Kondisioner quraşdırma</span><span class="price-amount">80 AZN+</span></div>
             <div class="price-row"><span>Qaz doldurulması</span><span class="price-amount">50 AZN</span></div>
           </div>
-          <div class="price-footer">
-            <a href="tel:+994503835177" class="btn-sm btn-primary">Zəng et</a>
-            <a href="https://wa.me/994503835177" class="btn-sm btn-outline">WhatsApp</a>
-          </div>
+          <div class="price-footer"><a href="tel:+994503835177" class="btn-sm btn-primary">Zəng et</a></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
   <section>
     <div class="container">
       <div class="faq-grid">
@@ -298,17 +276,6 @@
     </div>
   </section>
 
-  <!-- GOOGLE MAPS -->
-  <section>
-    <div class="container">
-      <div class="google-maps">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24282.72827053558!2d49.832288!3d40.4093!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40307da7d6de3c1b%3A0x6e8b5b1b2b3b4b5!2sBaku%2C%20Azerbaijan!5e0!3m2!1sen!2s!4v1699999999999!5m2!1sen!2s" loading="lazy" allowfullscreen></iframe>
-        <div class="map-info"><i class="fas fa-map-marker-alt"></i> Bakı, Azərbaycan | <i class="fas fa-clock"></i> Həftənin 7 günü 09:00-21:00</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
   <section id="contact" style="background:#f8fafc;">
     <div class="container">
       <div class="contact-grid">
@@ -338,38 +305,13 @@
       </div>
     </div>
   </section>
-
-  <!-- KEYWORDS SECTION -->
-  <div class="keywords-section">
-    <div class="container">
-      <div class="kw-cloud">
-        <span class="kw-tag">kombi ustası bakı</span>
-        <span class="kw-tag">kombi təmiri bakı</span>
-        <span class="kw-tag">kondisioner ustası bakı</span>
-        <span class="kw-tag">yasamal kombi ustası</span>
-        <span class="kw-tag">xətai kombi ustası</span>
-        <span class="kw-tag">nərimanov kombi ustası</span>
-        <span class="kw-tag">binəqədi kombi ustası</span>
-        <span class="kw-tag">kombi quraşdırma bakı</span>
-        <span class="kw-tag">kondisioner qaz doldurma</span>
-      </div>
-    </div>
-  </div>
 </main>
 
-<!-- FOOTER -->
 <footer>
   <div class="container">
     <div class="footer-grid">
-      <div>
-        <img src="images/logo.webp" style="width:45px;border-radius:10px;">
-        <p>Bakının etibarlı kombi və kondisioner ustası.</p>
-        <div class="social-icons">
-          <a href="#"><i class="fab fa-facebook"></i></a>
-          <a href="#"><i class="fab fa-instagram"></i></a>
-        </div>
-      </div>
-      <div class="footer-col"><h4>Xidmətlər</h4><a href="kombi-temiri.html">Kombi təmiri</a><a href="kombi-quraşdirma.html">Kombi quraşdırma</a><a href="kondisioner-temiri.html">Kondisioner təmiri</a><a href="kondisioner-qaz-doldurma.html">Qaz doldurma</a></div>
+      <div><img src="images/logo.webp" style="width:45px;border-radius:10px;"><p>Bakının etibarlı kombi və kondisioner ustası.</p><div class="social-icons"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div></div>
+      <div class="footer-col"><h4>Xidmətlər</h4><a href="kombi-temiri.html">Kombi təmiri</a><a href="kombi-quraysdirma.html">Kombi quraşdırma</a><a href="kondisioner-temiri.html">Kondisioner təmiri</a><a href="kondisioner-qaz-doldurma.html">Qaz doldurma</a></div>
       <div class="footer-col"><h4>Rayonlar</h4><a href="yasamal-kombi-ustasi.html">Yasamal</a><a href="xetai-kombi-ustasi.html">Xətai</a><a href="nerimanov-kombi-ustasi.html">Nərimanov</a><a href="bineqedi-kombi-ustasi.html">Binəqədi</a></div>
       <div class="footer-col"><h4>Əlaqə</h4><a href="tel:+994503835177">+994 50 383 51 77</a><a href="https://wa.me/994503835177">WhatsApp</a><a href="mailto:info@kombiustasi.az">info@kombiustasi.az</a><p><i class="fas fa-clock"></i> 09:00 - 21:00 (Hər gün)</p></div>
     </div>
@@ -377,7 +319,6 @@
   </div>
 </footer>
 
-<!-- STICKY CTA -->
 <div class="sticky-cta">
   <a href="tel:+994503835177" class="sticky-call"><i class="fas fa-phone"></i> Zəng et</a>
   <a href="https://wa.me/994503835177" class="sticky-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
@@ -386,5 +327,27 @@
 
 <script src="js/config.js"></script>
 <script src="js/app.min.js"></script>
+
+<script>
+// FAQ toggle
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', function() {
+    this.parentElement.classList.toggle('active');
+  });
+});
+// Contact form
+document.querySelectorAll('#contactForm').forEach(f => {
+  f.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let s = this.querySelector('#formStatus');
+    if(s) {
+      s.innerHTML = '<p style="color:green; background:#d1fae5; padding:10px; border-radius:12px;">✅ Mesajınız göndərildi!</p>';
+      s.style.display = 'block';
+      setTimeout(() => s.style.display = 'none', 5000);
+    }
+    this.reset();
+  });
+});
+</script>
 </body>
 </html>

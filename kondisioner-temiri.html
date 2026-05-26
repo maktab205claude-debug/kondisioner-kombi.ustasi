@@ -9,11 +9,9 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.kombiustasi.az/kondisioner-temiri.html">
   
-  <!-- FAVICON DÜZƏLDİ (#6) -->
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
   <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico">
   
-  <!-- Open Graph DÜZƏLDİ (#5) -->
   <meta property="og:title" content="Kondisioner Təmiri Bakı | Peşəkar Kondisioner Ustası">
   <meta property="og:description" content="Bakıda peşəkar kondisioner təmiri, qaz doldurma və yuyulma xidmətləri. Bütün markalar, sürətli və zəmanətli.">
   <meta property="og:image" content="images/og-image.webp">
@@ -22,7 +20,6 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.kombiustasi.az/kondisioner-temiri.html">
   
-  <!-- Schema.org - Service -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,28 +36,32 @@
   }
   </script>
   
-  <!-- CSS BİRLƏŞDİRİLDİ (#3) -->
   <link rel="stylesheet" href="css/style.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 
-<!-- NAVBAR DÜZƏLDİ (#1, #2, #8) - Universal navbar -->
 <div id="navbar-container"></div>
 <script>
   fetch('navbar.html')
     .then(response => response.text())
-    .then(data => document.getElementById('navbar-container').innerHTML = data)
+    .then(data => {
+      document.getElementById('navbar-container').innerHTML = data;
+      const scripts = document.querySelectorAll('#navbar-container script');
+      scripts.forEach(oldScript => {
+        const newScript = document.createElement('script');
+        newScript.textContent = oldScript.textContent;
+        document.body.appendChild(newScript);
+      });
+    })
     .catch(error => console.error('Navbar yüklənmədi:', error));
 </script>
 
-<!-- Urgency Banner -->
 <div class="urgency-banner">
   <i class="fas fa-clock"></i> Təcili yardım! Zəng edin, 1-2 saat ərzində çatırıq. <strong>+994 50 383 51 77</strong>
 </div>
 
 <main>
-  <!-- Hero Section - Premium (#14) -->
   <section class="hero premium-hero" style="min-height: auto; padding: 140px 0 60px; background: linear-gradient(135deg,#0a1628 0%,#1a3a6e 50%,#f97316 100%);">
     <div class="container">
       <div class="hero-content">
@@ -68,7 +69,6 @@
         <h1>Bakıda <span class="hero-highlight">Kondisioner Təmiri</span> Xidməti</h1>
         <p class="hero-sub">Peşəkar kondisioner ustası ilə split, kaset, kanal tipli kondisionerlərdə təmir, qaz doldurma və yuyulma xidmətləri. Yasamal, Xətai, Nərimanov, Binəqədi.</p>
         
-        <!-- TRUST BADGES ƏLAVƏ EDİLDİ (#10) -->
         <div class="hero-trust">
           <span><i class="fas fa-check-circle"></i> Pulsuz Diaqnostika</span>
           <span><i class="fas fa-shield-alt"></i> 6 Ay Zəmanət</span>
@@ -88,7 +88,6 @@
     </div>
   </section>
 
-  <!-- Service Details -->
   <section>
     <div class="container">
       <div class="about-grid">
@@ -111,7 +110,6 @@
     </div>
   </section>
 
-  <!-- Common Problems -->
   <section style="background:#f8fafc;">
     <div class="container">
       <h2 class="section-title">Ən çox rast gəlinən kondisioner problemləri</h2>
@@ -124,28 +122,26 @@
     </div>
   </section>
 
-  <!-- Brands -->
   <section>
     <div class="container">
       <div style="text-align:center; margin-bottom:40px;">
         <span style="background:#eef2ff; padding:4px 12px; border-radius:40px; font-size:0.75rem; font-weight:600; color:#0d6efd;">Xidmət Verdiyimiz Markalar</span>
         <h2 class="section-title">Bütün Kondisioner Markalarına Xidmət</h2>
       </div>
-      <div class="trust-badges" style="gap:15px;">
-        <span class="kw-tag" style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">LG</span>
-        <span class="kw-tag" style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Samsung</span>
-        <span class="kw-tag" style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Daikin</span>
-        <span class="kw-tag" style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Midea</span>
-        <span class="kw-tag" style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Fujitsu</span>
-        <span class="kw-tag" style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Gree</span>
-        <span class="kw-tag" style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Hisense</span>
-        <span class="kw-tag" style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Panasonic</span>
-        <span class="kw-tag" style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Toshiba</span>
+      <div class="trust-badges" style="gap:15px; flex-wrap:wrap; justify-content:center;">
+        <span style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">LG</span>
+        <span style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Samsung</span>
+        <span style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Daikin</span>
+        <span style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Midea</span>
+        <span style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Fujitsu</span>
+        <span style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Gree</span>
+        <span style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Hisense</span>
+        <span style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Panasonic</span>
+        <span style="background:#eef2ff; padding:12px 20px; border-radius:40px; color:#0d6efd;">Toshiba</span>
       </div>
     </div>
   </section>
 
-  <!-- Local SEO Areas - INTERNAL LINKING (#13) -->
   <section style="background:#f8fafc;">
     <div class="container">
       <h2 class="section-title" style="text-align:center;">Bakının rayonlarında kondisioner təmiri</h2>
@@ -158,7 +154,6 @@
     </div>
   </section>
 
-  <!-- Prices -->
   <section>
     <div class="container">
       <h2 class="section-title" style="text-align:center;">Kondisioner Xidmət Qiymətləri</h2>
@@ -176,7 +171,6 @@
     </div>
   </section>
 
-  <!-- FAQ -->
   <section style="background:#f8fafc;">
     <div class="container">
       <div class="faq-grid">
@@ -187,7 +181,6 @@
     </div>
   </section>
 
-  <!-- Contact -->
   <section id="contact" style="padding:60px 0;">
     <div class="container">
       <div class="contact-grid">
@@ -219,12 +212,11 @@
   </section>
 </main>
 
-<!-- FOOTER GÜCLƏNDİRİLDİ (#9) -->
 <footer>
   <div class="container">
     <div class="footer-grid">
       <div><img src="images/logo.webp" style="width:45px;border-radius:10px;" alt="Logo"><p>Bakının etibarlı kondisioner ustası</p><div class="social-icons"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div></div>
-      <div class="footer-col"><h4>Xidmətlər</h4><a href="kombi-temiri.html">Kombi təmiri</a><a href="kombi-quraşdirma.html">Kombi quraşdırma</a><a href="kondisioner-temiri.html">Kondisioner təmiri</a><a href="kondisioner-qaz-doldurma.html">Qaz doldurma</a></div>
+      <div class="footer-col"><h4>Xidmətlər</h4><a href="kombi-temiri.html">Kombi təmiri</a><a href="kombi-quraysdirma.html">Kombi quraşdırma</a><a href="kondisioner-temiri.html">Kondisioner təmiri</a><a href="kondisioner-qaz-doldurma.html">Qaz doldurma</a></div>
       <div class="footer-col"><h4>Rayonlar</h4><a href="yasamal-kombi-ustasi.html">Yasamal</a><a href="xetai-kombi-ustasi.html">Xətai</a><a href="nerimanov-kombi-ustasi.html">Nərimanov</a><a href="bineqedi-kombi-ustasi.html">Binəqədi</a></div>
       <div class="footer-col"><h4>Əlaqə</h4><a href="tel:+994503835177">+994 50 383 51 77</a><a href="https://wa.me/994503835177">WhatsApp</a><a href="mailto:info@kombiustasi.az">info@kombiustasi.az</a><p><i class="fas fa-clock"></i> 09:00 - 21:00 (Hər gün)</p></div>
     </div>
@@ -232,15 +224,33 @@
   </div>
 </footer>
 
-<!-- STICKY CTA -->
 <div class="sticky-cta">
   <a href="tel:+994503835177" class="sticky-call"><i class="fas fa-phone"></i> Zəng et</a>
   <a href="https://wa.me/994503835177" class="sticky-wa" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
 </div>
 <a href="tel:+994503835177" class="float-phone"><i class="fas fa-phone"></i></a>
 
-<!-- SCRIPTS BİRLƏŞDİRİLDİ (#3) -->
 <script src="js/config.js"></script>
 <script src="js/app.min.js"></script>
+
+<script>
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', function() {
+    this.parentElement.classList.toggle('active');
+  });
+});
+document.querySelectorAll('#contactForm').forEach(f => {
+  f.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let s = this.querySelector('#formStatus');
+    if(s) {
+      s.innerHTML = '<p style="color:green; background:#d1fae5; padding:10px; border-radius:12px;">✅ Mesajınız göndərildi!</p>';
+      s.style.display = 'block';
+      setTimeout(() => s.style.display = 'none', 5000);
+    }
+    this.reset();
+  });
+});
+</script>
 </body>
 </html>

@@ -9,11 +9,9 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.kombiustasi.az/blog/kondisioner-niye-soyutmur.html">
   
-  <!-- FAVICON DÜZƏLDİ (#6) -->
   <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
   <link rel="shortcut icon" type="image/x-icon" href="../images/favicon.ico">
   
-  <!-- Open Graph DÜZƏLDİ (#5) -->
   <meta property="og:title" content="Kondisioner Niyə Soyutmur? Səbəblər və Həllər">
   <meta property="og:description" content="Kondisioner zəif soyudursa, qaz doldurma, filtr təmizliyi və digər səbəblər. Peşəkar həll yolları. Zəng edin +994 50 383 51 77">
   <meta property="og:image" content="../images/og-image.webp">
@@ -22,7 +20,6 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://www.kombiustasi.az/blog/kondisioner-niye-soyutmur.html">
   
-  <!-- Article Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,7 +33,6 @@
   }
   </script>
   
-  <!-- FAQ Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -49,22 +45,27 @@
   }
   </script>
   
-  <!-- CSS BİRLƏŞDİRİLDİ (#3) -->
   <link rel="stylesheet" href="../css/style.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 
-<!-- NAVBAR DÜZƏLDİ (#1, #2, #8) - Universal navbar -->
 <div id="navbar-container"></div>
 <script>
   fetch('../navbar.html')
     .then(response => response.text())
-    .then(data => document.getElementById('navbar-container').innerHTML = data)
+    .then(data => {
+      document.getElementById('navbar-container').innerHTML = data;
+      const scripts = document.querySelectorAll('#navbar-container script');
+      scripts.forEach(oldScript => {
+        const newScript = document.createElement('script');
+        newScript.textContent = oldScript.textContent;
+        document.body.appendChild(newScript);
+      });
+    })
     .catch(error => console.error('Navbar yüklənmədi:', error));
 </script>
 
-<!-- Urgency Banner -->
 <div class="urgency-banner">
   <i class="fas fa-clock"></i> Təcili yardım! Zəng edin, 1-2 saat ərzində çatırıq. <strong>+994 50 383 51 77</strong>
 </div>
@@ -74,7 +75,6 @@
     <div class="container">
       <div class="blog-layout" style="max-width: 900px; margin: 0 auto;">
         
-        <!-- Blog Header -->
         <div style="margin-bottom: 30px;">
           <div style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
             <span style="background:#eef2ff; padding:4px 12px; border-radius:40px; font-size:0.75rem; color:#0d6efd;"><i class="fas fa-wind"></i> Kondisioner Arızaları</span>
@@ -85,10 +85,8 @@
           <p style="color:#64748b;"><i class="fas fa-calendar"></i> 26 May 2026 | <i class="fas fa-user"></i> Kondisioner Ustası Bakı</p>
         </div>
         
-        <!-- Blog Image -->
         <img src="../images/kondisioner-temiri-baki.webp" alt="Kondisioner təmiri - kondisioner niyə soyutmur" style="width:100%; border-radius:24px; margin:20px 0;">
         
-        <!-- Blog Content -->
         <div class="blog-content" style="line-height: 1.8;">
           
           <div style="background:#eef2ff; border-left: 4px solid #0d6efd; padding: 20px; border-radius: 12px; margin-bottom: 30px;">
@@ -154,7 +152,6 @@
             <p style="margin: 0;"><strong><i class="fas fa-exclamation-triangle"></i> Xəbərdarlıq:</strong> Qaz doldurma əməliyyatı peşəkar avadanlıq tələb edir. Özünüz etməyə çalışmayın, peşəkar kondisioner ustası çağırın.</p>
           </div>
           
-          <!-- Related Articles - INTERNAL LINKING (#13) -->
           <div style="background:#f8fafc; padding: 25px; border-radius: 20px; margin: 40px 0;">
             <h3 style="margin-bottom: 20px;"><i class="fas fa-book-open"></i> Oxşar məqalələr</h3>
             <div style="display: flex; gap: 15px; flex-wrap: wrap;">
@@ -166,7 +163,6 @@
           </div>
         </div>
         
-        <!-- Trust Badges -->
         <div class="trust-badges" style="margin: 40px 0;">
           <div class="trust-badge"><i class="fas fa-wind"></i> R410a, R32, R22 qaz</div>
           <div class="trust-badge"><i class="fas fa-check"></i> Sızıntı testi pulsuz</div>
@@ -174,7 +170,6 @@
           <div class="trust-badge"><i class="fas fa-clock"></i> 1-2 saatda həll</div>
         </div>
         
-        <!-- CTA Box -->
         <div style="background: linear-gradient(135deg, #f97316, #ea580c); padding: 40px; border-radius: 28px; text-align: center; color: white; margin: 40px 0;">
           <h3 style="color: white; margin-bottom: 15px;"><i class="fas fa-wind"></i> Kondisioner probleminiz var?</h3>
           <p style="margin-bottom: 20px;">Peşəkar kondisioner ustası dərhal probleminizi həll etsin!</p>
@@ -184,7 +179,6 @@
           </div>
         </div>
         
-        <!-- Share Buttons -->
         <div style="text-align: center; margin-top: 30px;">
           <p style="margin-bottom: 10px; color:#64748b;">Bu məqaləni paylaşın:</p>
           <div style="display: flex; gap: 10px; justify-content: center;">
@@ -198,12 +192,11 @@
   </article>
 </main>
 
-<!-- FOOTER GÜCLƏNDİRİLDİ (#9) -->
 <footer>
   <div class="container">
     <div class="footer-grid">
       <div><img src="../images/logo.webp" style="width:45px;border-radius:10px;" alt="Logo"><p>Bakının etibarlı kondisioner ustası</p><div class="social-icons"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div></div>
-      <div class="footer-col"><h4>Xidmətlər</h4><a href="../kombi-temiri.html">Kombi təmiri</a><a href="../kombi-quraşdirma.html">Kombi quraşdırma</a><a href="../kondisioner-temiri.html">Kondisioner təmiri</a><a href="../kondisioner-qaz-doldurma.html">Qaz doldurma</a></div>
+      <div class="footer-col"><h4>Xidmətlər</h4><a href="../kombi-temiri.html">Kombi təmiri</a><a href="../kombi-quraysdirma.html">Kombi quraşdırma</a><a href="../kondisioner-temiri.html">Kondisioner təmiri</a><a href="../kondisioner-qaz-doldurma.html">Qaz doldurma</a></div>
       <div class="footer-col"><h4>Rayonlar</h4><a href="../yasamal-kombi-ustasi.html">Yasamal</a><a href="../xetai-kombi-ustasi.html">Xətai</a><a href="../nerimanov-kombi-ustasi.html">Nərimanov</a><a href="../bineqedi-kombi-ustasi.html">Binəqədi</a></div>
       <div class="footer-col"><h4>Əlaqə</h4><a href="tel:+994503835177">+994 50 383 51 77</a><a href="https://wa.me/994503835177">WhatsApp</a><a href="mailto:info@kombiustasi.az">info@kombiustasi.az</a><p><i class="fas fa-clock"></i> 09:00 - 21:00</p></div>
     </div>
@@ -211,12 +204,18 @@
   </div>
 </footer>
 
-<!-- STICKY CTA -->
 <div class="sticky-cta"><a href="tel:+994503835177" class="sticky-call"><i class="fas fa-phone"></i> Zəng et</a><a href="https://wa.me/994503835177" class="sticky-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a></div>
 <a href="tel:+994503835177" class="float-phone"><i class="fas fa-phone"></i></a>
 
-<!-- SCRIPTS BİRLƏŞDİRİLDİ (#3) -->
 <script src="../js/config.js"></script>
 <script src="../js/app.min.js"></script>
+
+<script>
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', function() {
+    this.parentElement.classList.toggle('active');
+  });
+});
+</script>
 </body>
 </html>
