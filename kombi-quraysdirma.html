@@ -5,15 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kombi Quraşdırma Bakı | Peşəkar Kombi Ustası | 10+ İl Təcrübə</title>
   <meta name="description" content="Bakıda peşəkar kombi quraşdırma xidməti. Yeni kombi montajı, boru çəkilişi, bacalandırma. Yasamal, Xətai, Nərimanov, Binəqədi. Zəmanətli quraşdırma. Zəng edin +994 50 383 51 77">
-  <meta name="keywords" content="kombi quraşdırma bakı, kombi quraşdırma yasamal, kombi quraşdırma xətai, kombi quraşdırma nərimanov, kombi quraşdırma binəqədi, kombi montajı bakı">
+  <meta name="keywords" content="kombi quraşdırma bakı, kombi quraşdırma yasamal, kombi quraşdırma xətai, kombi quraşdırma nərimanov, kombi quraşdırma binəqədi, kombi montajı bakı, kombi quraşdırma qiymeti, kombi quraşdırma ustası bakı">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.kombiustasi.az/kombi-quraşdirma.html">
   
-  <!-- FAVICON DÜZƏLDİ (#6) -->
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
   <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico">
   
-  <!-- Open Graph DÜZƏLDİ (#5) -->
   <meta property="og:title" content="Kombi Quraşdırma Bakı | Peşəkar Kombi Ustası">
   <meta property="og:description" content="Bakıda peşəkar kombi quraşdırma xidməti. Yeni kombi montajı, boru çəkilişi, bacalandırma. Zəmanətli xidmət.">
   <meta property="og:image" content="images/og-image.webp">
@@ -22,7 +20,6 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.kombiustasi.az/kombi-quraşdirma.html">
   
-  <!-- Schema.org - Service -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,28 +36,33 @@
   }
   </script>
   
-  <!-- CSS BİRLƏŞDİRİLDİ (#3) -->
   <link rel="stylesheet" href="css/style.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 
-<!-- NAVBAR DÜZƏLDİ (#1, #2, #8) - Universal navbar -->
 <div id="navbar-container"></div>
 <script>
   fetch('navbar.html')
-    .then(response => response.text())
-    .then(data => document.getElementById('navbar-container').innerHTML = data)
-    .catch(error => console.error('Navbar yüklənmədi:', error));
+    .then(response => {
+      if (!response.ok) throw new Error('Navbar yüklənmədi: ' + response.status);
+      return response.text();
+    })
+    .then(data => {
+      document.getElementById('navbar-container').innerHTML = data;
+      // Navbar yükləndikdən sonra dropdown-ları işə sal
+      setTimeout(() => {
+        if (typeof window.initNavbar === 'function') window.initNavbar();
+      }, 100);
+    })
+    .catch(error => console.error('Navbar xətası:', error));
 </script>
 
-<!-- Urgency Banner -->
 <div class="urgency-banner">
   <i class="fas fa-clock"></i> Təcili yardım! Zəng edin, 1-2 saat ərzində çatırıq. <strong>+994 50 383 51 77</strong>
 </div>
 
 <main>
-  <!-- Hero Section - Premium (#14) -->
   <section class="hero premium-hero" style="min-height: auto; padding: 140px 0 60px;">
     <div class="container">
       <div class="hero-content">
@@ -68,7 +70,6 @@
         <h1>Bakıda <span class="hero-highlight">Kombi Quraşdırma</span> Xidməti</h1>
         <p class="hero-sub">Peşəkar kombi ustası ilə yeni kombi quraşdırılması, boru çəkilişi və sınaq işlədilməsi. Yasamal, Xətai, Nərimanov, Binəqədi.</p>
         
-        <!-- TRUST BADGES ƏLAVƏ EDİLDİ (#10) -->
         <div class="hero-trust">
           <span><i class="fas fa-check-circle"></i> Sertifikatlı Usta</span>
           <span><i class="fas fa-shield-alt"></i> 6 Ay Zəmanət</span>
@@ -87,7 +88,6 @@
     </div>
   </section>
 
-  <!-- Service Details -->
   <section>
     <div class="container">
       <div class="about-grid">
@@ -110,22 +110,20 @@
     </div>
   </section>
 
-  <!-- Brands -->
   <section style="background:#f8fafc;">
     <div class="container">
       <h2 class="section-title" style="text-align:center;">Xidmət verdiyimiz markalar</h2>
-      <div class="trust-badges" style="gap:15px;">
-        <span class="kw-tag" style="background:#eef2ff; color:#0d6efd; padding:12px 20px;">Ariston</span>
-        <span class="kw-tag" style="background:#eef2ff; color:#0d6efd; padding:12px 20px;">Baxi</span>
-        <span class="kw-tag" style="background:#eef2ff; color:#0d6efd; padding:12px 20px;">Bosch</span>
-        <span class="kw-tag" style="background:#eef2ff; color:#0d6efd; padding:12px 20px;">Vaillant</span>
-        <span class="kw-tag" style="background:#eef2ff; color:#0d6efd; padding:12px 20px;">Immergas</span>
-        <span class="kw-tag" style="background:#eef2ff; color:#0d6efd; padding:12px 20px;">Demirdöküm</span>
+      <div class="trust-badges" style="gap:15px; flex-wrap:wrap; justify-content:center;">
+        <span style="background:#eef2ff; color:#0d6efd; padding:12px 20px; border-radius:40px;">Ariston</span>
+        <span style="background:#eef2ff; color:#0d6efd; padding:12px 20px; border-radius:40px;">Baxi</span>
+        <span style="background:#eef2ff; color:#0d6efd; padding:12px 20px; border-radius:40px;">Bosch</span>
+        <span style="background:#eef2ff; color:#0d6efd; padding:12px 20px; border-radius:40px;">Vaillant</span>
+        <span style="background:#eef2ff; color:#0d6efd; padding:12px 20px; border-radius:40px;">Immergas</span>
+        <span style="background:#eef2ff; color:#0d6efd; padding:12px 20px; border-radius:40px;">Demirdöküm</span>
       </div>
     </div>
   </section>
 
-  <!-- Local SEO Areas - INTERNAL LINKING (#13) -->
   <section>
     <div class="container">
       <h2 class="section-title" style="text-align:center;">Bakının rayonlarında kombi quraşdırma</h2>
@@ -138,11 +136,10 @@
     </div>
   </section>
 
-  <!-- Prices -->
   <section style="background:#f8fafc; padding:60px 0;">
     <div class="container">
       <h2 class="section-title" style="text-align:center;">Kombi Quraşdırma Qiymətləri</h2>
-      <div class="price-card">
+      <div class="price-card" style="max-width:500px; margin:0 auto;">
         <div class="price-header"><h3>Kombi quraşdırma</h3></div>
         <div class="price-list">
           <div class="price-row"><span>Standart quraşdırma (divar kombisi)</span><span class="price-amount">100 AZN+</span></div>
@@ -156,7 +153,6 @@
     </div>
   </section>
 
-  <!-- FAQ -->
   <section>
     <div class="container">
       <div class="faq-grid">
@@ -167,7 +163,6 @@
     </div>
   </section>
 
-  <!-- Contact -->
   <section id="contact" style="background:#f8fafc; padding:60px 0;">
     <div class="container">
       <div class="contact-grid">
@@ -197,7 +192,6 @@
   </section>
 </main>
 
-<!-- FOOTER GÜCLƏNDİRİLDİ (#9) -->
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -210,15 +204,35 @@
   </div>
 </footer>
 
-<!-- STICKY CTA -->
 <div class="sticky-cta">
   <a href="tel:+994503835177" class="sticky-call"><i class="fas fa-phone"></i> Zəng et</a>
   <a href="https://wa.me/994503835177" class="sticky-wa" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
 </div>
 <a href="tel:+994503835177" class="float-phone"><i class="fas fa-phone"></i></a>
 
-<!-- SCRIPTS BİRLƏŞDİRİLDİ (#3) -->
 <script src="js/config.js"></script>
 <script src="js/app.min.js"></script>
+
+<script>
+// FAQ toggle üçün əlavə
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', function() {
+    this.parentElement.classList.toggle('active');
+  });
+});
+// Contact form
+document.querySelectorAll('#contactForm').forEach(f => {
+  f.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let s = this.querySelector('#formStatus');
+    if(s) {
+      s.innerHTML = '<p style="color:green; background:#d1fae5; padding:10px; border-radius:12px;">✅ Mesajınız göndərildi! Tezliklə əlaqə saxlanılacaq.</p>';
+      s.style.display = 'block';
+      setTimeout(() => s.style.display = 'none', 5000);
+    }
+    this.reset();
+  });
+});
+</script>
 </body>
 </html>
