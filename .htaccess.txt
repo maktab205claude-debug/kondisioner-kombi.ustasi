@@ -1,0 +1,13 @@
+# .htaccess
+RewriteEngine On
+
+# Azərbaycan hərflərini URL-də qoru
+RewriteCond %{REQUEST_URI} ^/(.*)ş(.*)$
+RewriteRule ^(.*)ş(.*)$ /$1%C5%9F$2 [R=301,L,NE]
+
+# www-dən non-www-a yönləndirmə
+RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+# Sitemap
+RewriteRule ^sitemap\.xml$ sitemap.xml [L] 
