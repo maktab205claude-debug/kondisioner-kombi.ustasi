@@ -1,5 +1,17 @@
+# Robots.txt for kombiustasi.az
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /config/
+Allow: /blog/
+Disallow: /navbar.html
+Disallow: /js/
+Disallow: /css/
+Disallow: /images/
+
+# Sitemap location
 Sitemap: https://www.kombiustasi.az/sitemap.xml
+
+# Crawl delay
+Crawl-delay: 5
+
+# Host
+Host: https://www.kombiustasi.az
